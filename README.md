@@ -1,14 +1,14 @@
-# Voxel Editor
+# Voxel entity scripts
 
-[Claude Opus 5.5] A Linux-native voxel editor for designing buildable 3D
-objects, written in Python with PySide6. Early stage: the application opens
-an empty main window.
+[Claude Opus 5.5] Python scripts that build voxel models of game entities
+and save them in Goxel's text format, ready for File > Import > text in
+[Goxel](https://goxel.xyz). Early stage: one entity, a cube.
 
-## Running
+## Usage
 
 ```bash
 uv sync
-uv run voxeleditor
+uv run python -m voxeleditor.entities.cube cube.txt --size 8 --color c08040
 ```
 
 ## Tests
