@@ -9,15 +9,16 @@ variation, or single `add_*` steps (see `bot_building.py`).
 Coordinates: x along the front, y into the depth, z up; the front wall is
 at y = 0 and the ground floor slab at z = 0.
 
-Run: `uv run python -m voxeleditor.entities.building [OUT] [--seed N]`
+Run: `uv run python -m voxeleditor.entities.building [OUT] [--seed N] [--palette P]`
 """
 
-import argparse
 import random
 from dataclasses import dataclass
 from typing import Any
 
-from voxeleditor.voxels import OUTPUT_DIR, Color, VoxelMap
+from voxeleditor.cli import run_entity_cli
+from voxeleditor.palettes import Palette
+from voxeleditor.voxels import Color, VoxelMap
 
 WALL_COLORS = ["d8c8a8", "e8e0d0", "c09070", "a8b0b8", "f0d8a0"]
 ROOF_COLORS = ["a03020", "6a3a2a", "505860", "7a5030"]
@@ -70,9 +71,30 @@ class Building:
         }
 
     @classmethod
-    def random(cls, seed: int | None = None) -> "Building":
-        """Create a randomly varied building; the same seed gives the same one."""
-        return cls(**cls.random_params(random.Random(seed)))
+    def palette_colors(cls, palette: Palette, rng: random.Random) -> dict[str, Color]:
+        """Map palette colour roles to this class's colour parameters."""
+        return {
+            "wall_color": palette.pick("primary", rng),
+            "roof_color": palette.pick("secondary", rng),
+            "trim_color": palette.pick("dark", rng),
+            "chimney_color": palette.pick("dark", rng),
+            "door_color": palette.pick("accent", rng),
+            "window_color": palette.pick("glow", rng),
+        }
+
+    @classmethod
+    def random(cls, seed: int = 0, palette: Palette | None = None) -> "Building":
+        """Create a randomly varied building; the same seed gives the same one.
+
+        Args:
+            seed: Variation seed.
+            palette: If given, colours come from the palette, varied per building.
+        """
+        rng = random.Random(seed)
+        params = cls.random_params(rng)
+        if palette is not None:
+            params.update(cls.palette_colors(palette, rng))
+        return cls(**params)
 
     def build(self) -> VoxelMap:
         """Build the model by running every construction step in order."""
@@ -179,13 +201,9 @@ class Building:
     @classmethod
     def main(cls) -> None:
         """Command line: build a random variant of this class and save it."""
-        parser = argparse.ArgumentParser(description=f"Build a random {cls.__name__}.")
-        parser.add_argument("output", nargs="?", default=OUTPUT_DIR / cls.default_output)
-        parser.add_argument("--seed", type=int, help="variation seed (random if omitted)")
-        args = parser.parse_args()
-        seed = args.seed if args.seed is not None else random.randrange(2**31)
-        cls.random(seed).build().save(args.output)
-        print(f"wrote {args.output} (seed {seed})")
+        run_entity_cli(
+            cls.__name__, cls.default_output, lambda seed, f: cls.random(seed, f).build()
+        )
 
 
 if __name__ == "__main__":

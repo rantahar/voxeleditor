@@ -67,6 +67,27 @@ class VoxelMap:
                 for z in range(lo[2], hi[2] + 1):
                     self.cells[(x, y, z)] = hex_color
 
+    def merge(self, other: "VoxelMap", offset: Point = (0, 0, 0)) -> None:
+        """Copy another model into this one, shifted by an offset.
+
+        Voxels of `other` replace voxels already at the same position, so
+        merge parts in order from background to foreground.
+        """
+        dx, dy, dz = offset
+        for (x, y, z), color in other.cells.items():
+            self.cells[(x + dx, y + dy, z + dz)] = color
+
+    def bounds(self) -> tuple[Point, Point]:
+        """Lowest and highest corner of the occupied voxels, inclusive.
+
+        Raises:
+            ValueError: If the model is empty.
+        """
+        if not self.cells:
+            raise ValueError("empty model has no bounds")
+        xs, ys, zs = zip(*self.cells)
+        return (min(xs), min(ys), min(zs)), (max(xs), max(ys), max(zs))
+
     def to_goxel_txt(self) -> str:
         """Render the model in Goxel's text format, voxels sorted by position."""
         lines = [f"{x} {y} {z} {c}\n" for (x, y, z), c in sorted(self.cells.items())]

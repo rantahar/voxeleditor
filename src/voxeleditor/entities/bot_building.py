@@ -3,7 +3,7 @@
 Shows how a building style is made: subclass `Building`, change the colour
 defaults, extend `random_params`, and override single construction steps.
 
-Run: `uv run python -m voxeleditor.entities.bot_building [OUT] [--seed N]`
+Run: `uv run python -m voxeleditor.entities.bot_building [OUT] [--seed N] [--palette P]`
 """
 
 import random
@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from voxeleditor.entities.building import WALLS, Building
+from voxeleditor.palettes import Palette
 from voxeleditor.voxels import Color, VoxelMap
 
 GLOW_COLORS = ["30e0ff", "40ff90", "ff40c0", "ffb020"]
@@ -45,6 +46,13 @@ class BotBuilding(Building):
             roof_color="3a4048",
         )
         return params
+
+    @classmethod
+    def palette_colors(cls, palette: Palette, rng: random.Random) -> dict[str, Color]:
+        """Base mapping plus the antenna (accent) and beacon (glow)."""
+        colors = super().palette_colors(palette, rng)
+        colors.update(antenna_color=palette.pick("accent", rng), beacon_color=palette.pick("glow", rng))
+        return colors
 
     def add_windows(self, model: VoxelMap) -> None:
         """Add a one-voxel glowing band around each floor, between the corners."""
