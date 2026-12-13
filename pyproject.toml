@@ -1,0 +1,25 @@
+[project]
+name = "voxeleditor"
+version = "0.1.0"
+description = "Linux-native voxel editor for buildable 3D object design"
+readme = "README.md"
+authors = [
+    { name = "Rantaharju Jarno", email = "jarno.rantaharju@aalto.fi" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.5",
+    "pyside6>=6.12.1",
+]
+
+[project.scripts]
+voxeleditor = "voxeleditor:main"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
