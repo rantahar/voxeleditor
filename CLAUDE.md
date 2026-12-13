@@ -31,7 +31,15 @@ inherit from.
   `fill_box`, `to_goxel_txt`, `save`); colours as hex or RGB tuples.
 - `src/voxeleditor/entities/` — one module per entity kind, each with
   `build(...) -> VoxelMap` and a `main()` CLI. Run:
-  `uv run python -m voxeleditor.entities.<name> [OUT] [options]`.
+  `uv run python -m voxeleditor.entities.<name> [OUT, default output/<name>.txt] [options]`.
+  - `building.py` — `Building` dataclass, the base for all buildings:
+    parameters, `random(seed)` / `random_params(rng)` for variation,
+    `build()` running `add_walls`, `add_floor_slabs`, `add_windows`,
+    `add_door`, `add_roof`, `add_chimney`; helpers `paint_wall`,
+    `window_starts`, `door_span`; `main()` classmethod is the CLI for every
+    subclass. x along the front (y = 0), z up.
+  - `bot_building.py` — `BotBuilding(Building)`: example style; overrides
+    colours, `random_params`, `add_windows`, `add_roof`.
 - `tests/` — pytest.
 
 ## Commands

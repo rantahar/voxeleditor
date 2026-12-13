@@ -5,11 +5,11 @@ Run: `uv run python -m voxeleditor.entities.cube [OUT] [--size N] [--color HEX]`
 
 import argparse
 
-from voxeleditor.voxels import Color, VoxelMap
+from voxeleditor.voxels import OUTPUT_DIR, Color, VoxelMap
 
 DEFAULT_SIZE = 8
 DEFAULT_COLOR = "c08040"
-DEFAULT_OUTPUT = "cube.txt"
+DEFAULT_OUTPUT = OUTPUT_DIR / "cube.txt"
 
 
 def build(size: int = DEFAULT_SIZE, color: Color = DEFAULT_COLOR) -> VoxelMap:

@@ -7,6 +7,7 @@ hex. Goxel imports it with File > Import > text.
 
 from pathlib import Path
 
+OUTPUT_DIR = Path("output")
 GOXEL_HEADER = "# Goxel txt, written by voxeleditor\n# One line per voxel\n# X Y Z RRGGBB\n"
 
 Color = str | tuple[int, int, int]
