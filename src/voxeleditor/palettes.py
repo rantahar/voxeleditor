@@ -5,6 +5,9 @@ accent, glow). Entities take their colours from `Palette.pick(role, rng)`,
 which varies the base colour a little per object, so objects drawn from one
 palette differ but stay recognisably related. Each entity decides which
 palettes suit it.
+
+The default look is cartoony: saturated, bright base colours with clear
+contrast between roles, and darks that stay coloured instead of near-black.
 """
 
 import colorsys
@@ -40,7 +43,8 @@ class Palette:
     """Base colours by role, with per-object variation.
 
     Attributes:
-        colors: Base colour for each role in `ROLES`.
+        colors: Base colour for each role: `ROLES` for the general palettes;
+            an entity's own palettes may use their own roles (e.g. trees).
         variation: Per-object colour variation passed to `vary`.
     """
 
@@ -55,20 +59,20 @@ class Palette:
 PALETTES = {
     "green": Palette(
         colors={
-            "primary": "4a8a3a",
-            "secondary": "2f6a2a",
-            "dark": "1e3a1a",
-            "accent": "a0c040",
-            "glow": "c8ff60",
+            "primary": "6cc04a",
+            "secondary": "3a9a3a",
+            "dark": "2a6a30",
+            "accent": "c8e050",
+            "glow": "e8ff70",
         },
     ),
     "orange": Palette(
         colors={
-            "primary": "d07020",
-            "secondary": "8a4a1a",
-            "dark": "3a2a20",
-            "accent": "e0b040",
-            "glow": "ffd080",
+            "primary": "ff9a3a",
+            "secondary": "c0602a",
+            "dark": "6a3a2a",
+            "accent": "ffd040",
+            "glow": "fff0a0",
         },
     ),
 }

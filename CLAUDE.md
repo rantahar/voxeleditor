@@ -15,9 +15,11 @@ spiders, cars, tanks, buildings, trees, ...) with variations. The code exists
 mainly to make it easy for an LLM to make new models. Goxel (Linux native)
 displays and edits the results; there is no editor of our own (an earlier
 one was deleted). Buildings get a base script that other building scripts
-inherit from.
+inherit from. Scope: testing generators and making asset files offline;
+generating whole maps at runtime belongs to a game engine, not this repo.
 
-Colours are parameters: plain colour palettes, varied around their base
+The default look is cartoony: saturated, bright colours, darks that stay
+coloured. Colours are parameters: plain colour palettes, varied around their base
 colours per object. Each entity kind chooses which palettes suit it (trees
 never use orange). Shapes may later vary in the same way (e.g. an "organic"
 building shape). Existing objects can be combined (e.g. overlapping
@@ -40,7 +42,8 @@ buildings).
   secondary, dark, accent, glow; `pick(role, rng)` varies per object),
   `PALETTES` (green, orange), `vary(color, rng, amount)`.
 - `src/voxeleditor/cli.py` — `run_entity_cli`: shared `[OUT] [--seed N]
-  [--palette P]` command line.
+  [--palette P]` command line; `palettes=` sets which palettes an entity
+  accepts (building palettes by default).
 - `src/voxeleditor/entities/` — one module per entity kind, each with
   `build(...) -> VoxelMap` and a `main()` CLI. Run:
   `uv run python -m voxeleditor.entities.<name> [OUT, default output/<name>.txt] [options]`.
@@ -56,6 +59,10 @@ buildings).
   - `compound_building.py` — `CompoundBuilding`: overlapping `Building`
     parts with offsets, merged lowest roof first; `random(seed, palette,
     style)`.
+  - `tree.py` — `Tree`: leafy tree from a recursive branching skeleton
+    (`skeleton()`, `tips()`), leaf clumps at the tips; random size, smaller
+    trees fewer branch levels; own `TREE_PALETTES` (bark / leaves /
+    leaves_light).
 - `tests/` — pytest.
 
 ## Commands

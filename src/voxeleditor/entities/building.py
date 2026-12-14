@@ -20,8 +20,8 @@ from voxeleditor.cli import run_entity_cli
 from voxeleditor.palettes import Palette
 from voxeleditor.voxels import Color, VoxelMap
 
-WALL_COLORS = ["d8c8a8", "e8e0d0", "c09070", "a8b0b8", "f0d8a0"]
-ROOF_COLORS = ["a03020", "6a3a2a", "505860", "7a5030"]
+WALL_COLORS = ["f4e2b8", "fff4e0", "f0a878", "b8d8f0", "ffe080"]
+ROOF_COLORS = ["e04a3a", "a0603a", "5a7ab8", "3aa060"]
 WALLS = ("front", "back", "left", "right")
 
 
@@ -44,12 +44,12 @@ class Building:
     floor_height: int = 5
     window_spacing: int = 4
     chimney: bool = True
-    wall_color: Color = "d8c8a8"
-    trim_color: Color = "8a6a4a"
-    window_color: Color = "7ab8e0"
-    door_color: Color = "6a4020"
-    roof_color: Color = "a03020"
-    chimney_color: Color = "707070"
+    wall_color: Color = "f4e2b8"
+    trim_color: Color = "a0603a"
+    window_color: Color = "6cd0ff"
+    door_color: Color = "b85a2a"
+    roof_color: Color = "e04a3a"
+    chimney_color: Color = "c0604a"
 
     default_output = "building.txt"
 

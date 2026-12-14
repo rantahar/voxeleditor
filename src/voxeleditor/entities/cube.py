@@ -8,7 +8,7 @@ import argparse
 from voxeleditor.voxels import OUTPUT_DIR, Color, VoxelMap
 
 DEFAULT_SIZE = 8
-DEFAULT_COLOR = "c08040"
+DEFAULT_COLOR = "e8a050"
 DEFAULT_OUTPUT = OUTPUT_DIR / "cube.txt"
 
 

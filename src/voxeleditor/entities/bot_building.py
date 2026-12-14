@@ -14,8 +14,8 @@ from voxeleditor.entities.building import WALLS, Building
 from voxeleditor.palettes import Palette
 from voxeleditor.voxels import Color, VoxelMap
 
-GLOW_COLORS = ["30e0ff", "40ff90", "ff40c0", "ffb020"]
-METAL_COLORS = ["5a6270", "707a88", "3c4450", "8890a0"]
+GLOW_COLORS = ["40f0ff", "60ff80", "ff60d0", "ffc030"]
+METAL_COLORS = ["7a8aa8", "90a0c0", "5a6a90", "a8b8d0"]
 
 
 @dataclass
@@ -24,13 +24,13 @@ class BotBuilding(Building):
 
     chimney: bool = False
     floor_height: int = 4
-    wall_color: Color = "5a6270"
-    trim_color: Color = "2a2f38"
-    window_color: Color = "30e0ff"
-    door_color: Color = "ffb020"
-    roof_color: Color = "3a4048"
-    antenna_color: Color = "c0c8d0"
-    beacon_color: Color = "ff3030"
+    wall_color: Color = "7a8aa8"
+    trim_color: Color = "3a4468"
+    window_color: Color = "40f0ff"
+    door_color: Color = "ffc030"
+    roof_color: Color = "4a5478"
+    antenna_color: Color = "e0e8f0"
+    beacon_color: Color = "ff4040"
 
     default_output = "bot_building.txt"
 
@@ -43,7 +43,7 @@ class BotBuilding(Building):
             chimney=False,
             wall_color=rng.choice(METAL_COLORS),
             window_color=rng.choice(GLOW_COLORS),
-            roof_color="3a4048",
+            roof_color="4a5478",
         )
         return params
 
